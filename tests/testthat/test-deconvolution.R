@@ -18,8 +18,8 @@ test_that("Deconvolution methods", {
         expect_equal(class(decon[[1]][[1]]),"data.frame")
         expect_equal(class(decon[[2]][[1]]),"data.frame")
         expect_equal(class(decon[[3]]),"data.frame")
-        expect_equal(class(plot_proportions(decon, method = m, signature = 'sig1'))[1],"gg")
-        expect_equal(class(plot_deconvolute(decon))[1],"gg")
+        expect_equal(class(plot_proportions(decon, method = m, signature = 'sig1'))[1],"ggplot2::ggplot")
+        expect_equal(class(plot_deconvolute(decon))[1],"ggplot2::ggplot")
 
         # benchmark
         bench <- benchmark(decon, groundTruth_ABIS)
@@ -28,8 +28,8 @@ test_that("Deconvolution methods", {
         expect_equal(class(bench[[3]]),"data.frame")
         expect_equal(class(bench[[4]]),"data.frame")
         expect_equal(class(bench[[5]]),"data.frame")
-        expect_equal(class(plot_regress(bench, method = m, signature = 'sig1'))[1],"gg")
-        expect_equal(class(plot_benchmark(bench))[1],"gg")
+        expect_equal(class(plot_regress(bench, method = m, signature = 'sig1'))[1],"ggplot2::ggplot")
+        expect_equal(class(plot_benchmark(bench))[1],"ggplot2::ggplot")
 
         # correlation
         correl <- correlate(decon)
@@ -37,7 +37,7 @@ test_that("Deconvolution methods", {
         expect_equal(class(correl[[2]]),"data.frame")
         expect_equal(class(correl[[3]]),"data.frame")
         expect_equal(class(correl[[4]]),"data.frame")
-        expect_equal(class(plot_correlate(correl))[1],"gg")
+        expect_equal(class(plot_correlate(correl))[1],"ggplot2::ggplot")
 
     }
 })
